@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grechy · 27 de abril</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <canvas id="fxCanvas"></canvas>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-card glass">
+      <div class="gift">🎁</div>
+      <h1>Grechy</h1>
+      <p>
+        Hay una sorpresa hecha solo para ti.  
+        Respira bonito, sonríe y presiona el regalo. 💖
+      </p>
+      <button class="btn gold" onclick="openExperience()">Abrir regalo ✨</button>
+    </div>
+  </div>
+
+  <main class="page hidden" id="page">
+
+    <div class="progress-wrap">
+      <div class="progress-text">Sorpresa desbloqueada: <span id="progressText">0%</span></div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+    </div>
+
+    <section class="hero glass">
+      <div class="hero-text">
+        <div class="tag">🌙 Una noche mágica creada solo para Grechy ✨</div>
+
+        <h1>Feliz Cumpleaños,<br>Grechy</h1>
+
+        <h2>Hoy el cielo tiene una razón más para brillar 💖</h2>
+
+        <p>
+          Esta sorpresa no es solo una página. Es una forma sencilla de decirte que
+          eres importante, que tu existencia alegra, y que este <strong>27 de abril</strong>
+          merece sentirse tan especial como tú.
+        </p>
+
+        <div class="buttons">
+          <button class="btn primary" onclick="openLetter()">Abrir carta 💌</button>
+          <button class="btn gold" onclick="playMelody()">Escuchar melodía 🎵</button>
+          <button class="btn soft" onclick="scrollToSection('carta')">Ver sorpresa ↓</button>
+        </div>
+
+        <div class="mini-count">
+          <div><strong id="miniDays">00</strong><span>Días</span></div>
+          <div><strong id="miniHours">00</strong><span>Horas</span></div>
+          <div><strong id="miniMinutes">00</strong><span>Min</span></div>
+          <div><strong id="miniSeconds">00</strong><span>Seg</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="moon-orb">
+          <span>🌙</span>
+          <div class="cake">🎂</div>
+        </div>
+        <div class="note n1">🌷 Grechy, hoy todo es para ti</div>
+        <div class="note n2">💫 Tu esencia brilla bonito</div>
+        <div class="note n3">💖 Mereces un día hermoso</div>
+      </div>
+    </section>
+
+    <section id="contador" class="section">
+      <h3>Cuenta regresiva especial</h3>
+      <p>Faltan para el cumpleaños de Grechy, el <strong>27 de abril</strong>.</p>
+
+      <div class="count-panel glass">
+        <div class="count-box"><strong id="days">00</strong><span>Días</span></div>
+        <div class="count-box"><strong id="hours">00</strong><span>Horas</span></div>
+        <div class="count-box"><strong id="minutes">00</strong><span>Minutos</span></div>
+        <div class="count-box"><strong id="seconds">00</strong><span>Segundos</span></div>
+        <div class="status" id="status">Preparando algo bonito para Grechy ✨</div>
+      </div>
+    </section>
+
+    <section id="carta" class="section">
+      <h3>Carta para Grechy</h3>
+      <p>Una carta escrita con cariño, como si fuera apareciendo poquito a poquito.</p>
+
+      <div class="letter-grid">
+        <div class="paper glass">
+          <h4>Querida Grechy 💖</h4>
+          <p id="typewriter"></p>
+
+          <div class="buttons">
+            <button class="btn primary" onclick="restartTyping()">Reescribir carta ✍️</button>
+            <button class="btn soft" onclick="randomCompliment()">Mensaje bonito 🌷</button>
+          </div>
+        </div>
+
+        <div class="wish game-card glass">
+          <h4>Reto de las 20 velitas 🎂</h4>
+          <p class="game-text">
+            Grechy cumple 20 años. Toca cada velita para encenderlas todas
+            y desbloquear una sorpresa especial.
+          </p>
+
+          <div class="candles-game" id="candlesGame"></div>
+
+          <div class="game-progress">
+            <span id="candleCounter">0</span>/20 velitas encendidas ✨
+          </div>
+
+          <div class="wish-result" id="wishResult">
+            Cuando enciendas las 20 velitas aparecerá una sorpresa para Grechy. 💖
+          </div>
+
+          <div class="buttons">
+            <button class="btn gold" onclick="resetCandles()">Reiniciar 🔄</button>
+            <button class="btn soft" onclick="lightRandomCandle()">Ayudita mágica ✨</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>20 deseos para tus 20 años</h3>
+      <p>Cada tarjeta guarda un deseo distinto para esta nueva etapa de tu vida.</p>
+
+      <div class="wishes20" id="wishes20"></div>
+    </section>
+
+    <section class="section">
+      <h3>Detalles escondidos</h3>
+      <p>Haz clic en cada tarjeta para descubrir un mensaje especial.</p>
+
+      <div class="memory-grid">
+        <div class="memory" onclick="flipCard(this)">
+          <div class="inner">
+            <div class="front glass"><span>🌙</span><h4>Calma</h4><small>Toca para ver</small></div>
+            <div class="back glass">Que nunca te falte paz en el corazón y tranquilidad en tus días.</div>
+          </div>
+        </div>
+
+        <div class="memory" onclick="flipCard(this)">
+          <div class="inner">
+            <div class="front glass"><span>🌷</span><h4>Dulzura</h4><small>Toca para ver</small></div>
+            <div class="back glass">Tu forma de ser transmite una ternura muy bonita y especial.</div>
+          </div>
+        </div>
+
+        <div class="memory" onclick="flipCard(this)">
+          <div class="inner">
+            <div class="front glass"><span>✨</span><h4>Brillo</h4><small>Toca para ver</small></div>
+            <div class="back glass">Tienes una luz que se nota incluso en los detalles más simples.</div>
+          </div>
+        </div>
+
+        <div class="memory" onclick="flipCard(this)">
+          <div class="inner">
+            <div class="front glass"><span>💖</span><h4>Valor</h4><small>Toca para ver</small></div>
+            <div class="back glass">Nunca olvides lo valiosa que eres y todo lo bonito que mereces.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section envelope-section">
+      <h3>Un sobre especial</h3>
+      <p>Ábrelo para revelar una dedicatoria solo para Grechy.</p>
+
+      <div class="envelope-wrap glass">
+        <div class="envelope" id="envelope">
+          <div class="letter-inside">
+            <h4>Para Grechy</h4>
+            <p>
+              Que este cumpleaños te abrace con alegría, cariño sincero
+              y muchos motivos para sonreír. 💖
+            </p>
+          </div>
+          <div class="flap"></div>
+          <div class="front-env"></div>
+          <div class="seal">💌</div>
+        </div>
+
+        <button class="btn primary" onclick="toggleEnvelope()">Abrir / cerrar sobre</button>
+      </div>
+    </section>
+
+    <section class="final glass">
+      <div>
+        <h3>Final mágico para Grechy</h3>
+        <p>
+          Que tus 20 años lleguen con momentos hermosos, personas sinceras,
+          sueños cumplidos y una felicidad tranquila que siempre te acompañe.
+        </p>
+
+        <div class="buttons">
+          <button class="btn gold" onclick="grandFinal()">Encender el cielo 🎇</button>
+          <button class="btn primary" onclick="showSecret()">Mensaje secreto 💗</button>
+          <button class="btn soft" onclick="downloadMemory()">Guardar recuerdo 📩</button>
+        </div>
+      </div>
+
+      <div class="big-heart">💖</div>
+    </section>
+
+    <footer>
+      Hecho con cariño para sorprender a Grechy en su día especial. ✨
+    </footer>
+  </main>
+
+  <div class="modal" id="letterModal">
+    <div class="modal-card glass">
+      <button class="close" onclick="closeLetter()">×</button>
+      <h3>Para Grechy</h3>
+      <p>
+        Feliz cumpleaños, Grechy. Hoy quiero desearte un día precioso,
+        lleno de detalles que te hagan sonreír y momentos que te recuerden
+        lo importante que eres. Que tus 20 años te traigan paz, alegría,
+        amor bonito y muchos sueños cumplidos. 💖
+      </p>
+    </div>
+  </div>
+
+  <div class="modal cinematic" id="secretModal">
+    <div class="modal-card glass">
+      <button class="close" onclick="hideSecret()">×</button>
+      <h3>Grechy...</h3>
+      <p>
+        Ojalá hoy puedas verte como quizá te vemos quienes notamos lo bonito que transmites:
+        como alguien valiosa, tierna, fuerte y especial.
+        No todos los días se conoce a una persona con una esencia tan linda.
+        Que tus 20 años te abracen suavecito y te recuerden que mereces amor bonito,
+        paz en el corazón y felicidad de la que se siente de verdad. 💗
+      </p>
+    </div>
+  </div>
+
+  <div class="cinematic-final" id="cinematicFinal">
+    <div>
+      <h2>Grechy, tus 20 comienzan con magia ✨</h2>
+      <p>Que nunca te falten motivos para sonreír, ni personas que cuiden tu corazón. 💖</p>
+      <button class="btn gold" onclick="closeCinematic()">Cerrar ✨</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
